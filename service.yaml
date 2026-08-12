@@ -1,17 +1,30 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend
-  labels:
-    group: example
+  name: story-service
 spec:
   selector:
-    app: second-app
+    app: story
   ports:
     - protocol: TCP
       port: 80
-      targetPort: 8080
-      # - protocol: TCP
-      #   port: 443
-      #   targetPort: 443
+      targetPort: 3000
   type: LoadBalancer
+
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: backend
+#   labels:
+#     group: example
+# spec:
+#   selector:
+#     app: second-app
+#   ports:
+#     - protocol: TCP
+#       port: 80
+#       targetPort: 8080
+#       # - protocol: TCP
+#       #   port: 443
+#       #   targetPort: 443
+#   type: LoadBalancer
